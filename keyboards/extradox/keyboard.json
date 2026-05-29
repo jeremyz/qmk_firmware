@@ -28,7 +28,7 @@
         "vid": "0xFEED"
     },
     "layouts": {
-        "LAYOUT_pretty": {
+        "LAYOUT": {
             "c_macro": false,
             "filename": "keyboards/extradox/extradox.h",
             "json_layout": true,
