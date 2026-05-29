@@ -26,13 +26,13 @@ extern bool pca9555_status;
 bool init_pca9555(void);
 
 static inline void extradox_right_led_1(bool on) {
-    writePin(D2, on);
+    gpio_write_pin(D2, on);
 }
 static inline void extradox_right_led_2(bool on) {
-    writePin(D3, on);
+    gpio_write_pin(D3, on);
 }
 static inline void extradox_right_led_3(bool on) {
-    writePin(E6, on);
+    gpio_write_pin(E6, on);
 }
 
 void extradox_blink_all_leds(void);

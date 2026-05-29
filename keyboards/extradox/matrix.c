@@ -49,9 +49,9 @@ void matrix_init_custom(void) {
 
     pca9555_status = init_pca9555();
 
-    setPinOutput(D3);
-    setPinOutput(D2);
-    setPinOutput(B0);
+    gpio_set_pin_output(D3);
+    gpio_set_pin_output(D2);
+    gpio_set_pin_output(B0);
 
     unselect_rows();
     init_cols();
@@ -117,13 +117,13 @@ static void init_cols(void) {
     // not needed, already done as part of init_pca9555()
 
     // init on atmel
-    setPinInputHigh(C6);
-    setPinInputHigh(B6);
-    setPinInputHigh(B5);
-    setPinInputHigh(B4);
-    setPinInputHigh(D7);
-    setPinInputHigh(D6);
-    setPinInputHigh(D4);
+    gpio_set_pin_input_high(C6);
+    gpio_set_pin_input_high(B6);
+    gpio_set_pin_input_high(B5);
+    gpio_set_pin_input_high(B4);
+    gpio_set_pin_input_high(D7);
+    gpio_set_pin_input_high(D6);
+    gpio_set_pin_input_high(D4);
 }
 
 static matrix_row_t read_cols(uint8_t row) {
@@ -170,13 +170,13 @@ static void unselect_rows(void) {
     // direction
 
     // unselect on atmel
-    setPinInput(F0);
-    setPinInput(F1);
-    setPinInput(F4);
-    setPinInput(F5);
-    setPinInput(F6);
-    setPinInput(F7);
-    setPinInput(D5);
+    gpio_set_pin_input(F0);
+    gpio_set_pin_input(F1);
+    gpio_set_pin_input(F4);
+    gpio_set_pin_input(F5);
+    gpio_set_pin_input(F6);
+    gpio_set_pin_input(F7);
+    gpio_set_pin_input(D5);
 }
 
 static void select_row(uint8_t row) {
@@ -193,32 +193,32 @@ static void select_row(uint8_t row) {
         // Output low(DDR:1, PORT:0) to select
         switch (row) {
             case 7:
-                setPinOutput(F0);
-                writePinLow(F0);
+                gpio_set_pin_output(F0);
+                gpio_write_pin_low(F0);
                 break;
             case 8:
-                setPinOutput(F1);
-                writePinLow(F1);
+                gpio_set_pin_output(F1);
+                gpio_write_pin_low(F1);
                 break;
             case 9:
-                setPinOutput(F4);
-                writePinLow(F4);
+                gpio_set_pin_output(F4);
+                gpio_write_pin_low(F4);
                 break;
             case 10:
-                setPinOutput(F5);
-                writePinLow(F5);
+                gpio_set_pin_output(F5);
+                gpio_write_pin_low(F5);
                 break;
             case 11:
-                setPinOutput(F6);
-                writePinLow(F6);
+                gpio_set_pin_output(F6);
+                gpio_write_pin_low(F6);
                 break;
             case 12:
-                setPinOutput(F7);
-                writePinLow(F7);
+                gpio_set_pin_output(F7);
+                gpio_write_pin_low(F7);
                 break;
             case 13:
-                setPinOutput(D5);
-                writePinLow(D5);
+                gpio_set_pin_output(D5);
+                gpio_write_pin_low(D5);
                 break;
         }
     }
