@@ -1,3 +1,6 @@
+// Copyright 2022 Philippe Daouadi (@blastrock)
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include "extradox.h"
 
 bool pca9555_status = false;
