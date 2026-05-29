@@ -27,7 +27,7 @@ enum custom_keycodes {
 #define MY_U KC_U
 #define MY_I KC_F
 #define MY_O KC_B
-#define MY_P KC_SCOLON
+#define MY_P KC_SCLN
 
 #define MY_A KC_D
 #define MY_S KC_S
@@ -90,12 +90,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [QWER] = LAYOUT(
   // left hand
-  KC_F12,     KC_F1,        KC_F2,         KC_F3,   KC_F4,   KC_F5,   KC_TRNS,             KC_TRNS,     KC_F6,   KC_F7,   KC_F8,   KC_F9,       KC_F10,          KC_F11,
+  KC_F12,     KC_F1,        KC_F2,         KC_F3,   KC_F4,   KC_F5,   KC_EQL,              KC_TRNS,     KC_F6,   KC_F7,   KC_F8,   KC_F9,       KC_F10,          KC_F11,
   KC_GRV,     KC_1,         KC_2,          KC_3,    KC_4,    KC_5,    KC_DEL,              KC_INS,      KC_6,    KC_7,    KC_8,    KC_9,        KC_0,            KC_MINS,
-  KC_EQL,     KC_Q,         KC_W,          KC_E,    KC_R,    KC_T,    OSL(SYMB),         OSL(MDIA),     KC_Y,    KC_U,    KC_I,    KC_O,        KC_P,            KC_BSLS,
+  KC_TAB,     KC_Q,         KC_W,          KC_E,    KC_R,    KC_T,    OSL(SYMB),         OSL(MDIA),     KC_Y,    KC_U,    KC_I,    KC_O,        KC_P,            KC_BSLS,
   KC_ESC,     KC_A,         KC_S,          KC_D,    KC_F,    KC_G,                                      KC_H,    KC_J,    KC_K,    KC_L,        KC_SCLN,         KC_QUOT,
   KC_LSFT,    KC_Z,         KC_X,          KC_C,    KC_V,    KC_B,    KC_LBRC,             KC_RBRC,     KC_N,    KC_M,    KC_COMM, KC_DOT,      KC_SLSH,         KC_RSFT,
-  KC_LCTRL,   KC_LALT,      KC_LGUI,       KC_LEFT, KC_RGHT,                                                     KC_UP,   KC_DOWN, KC_RGUI,     KC_RALT,         KC_RCTRL,
+  KC_LCTL,   KC_LALT,      KC_LGUI,       KC_LEFT, KC_RGHT,                                                     KC_UP,   KC_DOWN, KC_RGUI,     KC_RALT,         KC_RCTL,
                                                                  KC_HOME, KC_END,              KC_PGUP, KC_PGDN,
                                                                          KC_TRNS,              KC_TRNS,
                                                          KC_SPC, KC_BSPC, KC_APP,              KC_CAPS, KC_TAB, KC_ENT
@@ -158,8 +158,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // left hand
   DF(MY),  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
   DF(QWER),KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_NUM,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-  KC_TRNS, KC_TRNS, KC_BTN1, KC_MS_U, KC_BTN2, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_P7,   KC_P8,   KC_P9,   KC_TRNS, KC_TRNS,
-  KC_TRNS, KC_TRNS, KC_MS_L, KC_MS_D, KC_MS_R, KC_TRNS,                       KC_TRNS, KC_P4,   KC_P5,   KC_P6,   KC_TRNS, KC_TRNS,
+  KC_TRNS, KC_TRNS, MS_BTN1, MS_UP, MS_BTN2, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_P7,   KC_P8,   KC_P9,   KC_TRNS, KC_TRNS,
+  KC_TRNS, KC_TRNS, MS_LEFT, MS_DOWN, MS_RGHT, KC_TRNS,                       KC_TRNS, KC_P4,   KC_P5,   KC_P6,   KC_TRNS, KC_TRNS,
   KC_TRNS, KC_MPRV, KC_TRNS, KC_MPLY, KC_TRNS, KC_MNXT, KC_TRNS,     KC_TRNS, KC_TRNS, KC_P1,   KC_P2,   KC_P3,   KC_TRNS, KC_TRNS,
   KC_TRNS, KC_TRNS, KC_TRNS, KC_VOLD, KC_VOLU,                                         KC_P0,   KC_P0,   KC_PDOT, KC_TRNS, KC_TRNS,
 
@@ -172,15 +172,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 void send_mod_string(bool shift, unsigned key1, unsigned key2) {
     const uint8_t mods = get_mods();
-    if (mods & MOD_BIT(KC_LSHIFT)) unregister_code(KC_LSHIFT);
-    if (mods & MOD_BIT(KC_RSHIFT)) unregister_code(KC_RSHIFT);
+    if (mods & MOD_BIT(KC_LSFT)) unregister_code(KC_LSFT);
+    if (mods & MOD_BIT(KC_RSFT)) unregister_code(KC_RSFT);
     SEND_STRING(SS_TAP(X_APPLICATION));
-    if (shift) register_code(KC_LSHIFT);
+    if (shift) register_code(KC_LSFT);
     register_code(key1);
     unregister_code(key1);
-    if (shift) unregister_code(KC_LSHIFT);
-    if (mods & MOD_BIT(KC_LSHIFT)) register_code(KC_LSHIFT);
-    if (mods & MOD_BIT(KC_RSHIFT)) register_code(KC_RSHIFT);
+    if (shift) unregister_code(KC_LSFT);
+    if (mods & MOD_BIT(KC_LSFT)) register_code(KC_LSFT);
+    if (mods & MOD_BIT(KC_RSFT)) register_code(KC_RSFT);
     register_code(key2);
     unregister_code(key2);
 }
